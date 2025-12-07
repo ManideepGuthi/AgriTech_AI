@@ -1,17 +1,32 @@
+
 export enum View {
   DASHBOARD = 'DASHBOARD',
   DOCTOR = 'DOCTOR',
   GUIDE = 'GUIDE',
   LAND = 'LAND',
+  PROFILE = 'PROFILE',
+}
+
+export type Language = 'en' | 'hi' | 'kn' | 'te';
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  phone: string;
+  location: string;
+  farmSize: string;
+  language: Language;
+  joinedDate: number;
 }
 
 export interface DiseaseAnalysis {
-  id: string; // Unique ID for database
+  id: string;
+  userId: string;
   timestamp: number;
   isPlant: boolean;
   plantName: string;
   diagnosis: string;
-  confidence: number; // 0-100
+  confidence: number;
   description: string;
   severity: 'Low' | 'Medium' | 'High';
   interventionPlan: { day: string; action: string }[];
@@ -27,6 +42,7 @@ export interface ChatMessage {
 
 export interface LandAnalysisResult {
   id: string;
+  userId: string;
   timestamp: number;
   suitabilityScore: number;
   suitableCrops: string[];
@@ -34,7 +50,6 @@ export interface LandAnalysisResult {
   waterAnalysis: string;
   rotationRecommendation: string[];
   summary: string;
-  // Context data for history
   soilType?: string;
   location?: string;
 }
@@ -48,24 +63,25 @@ export interface WeatherData {
 
 export interface FarmCrop {
   id: string;
-  name: string; // e.g., "Finger Millet"
-  variety: string; // e.g., "Indaf-5"
-  area: number; // in acres
+  userId: string;
+  name: string;
+  variety: string;
+  area: number;
   sownDate: string;
   status: 'Healthy' | 'At Risk' | 'Ready to Harvest';
 }
 
 export interface MarketPrice {
   crop: string;
-  price: number; // in INR per quintal
+  price: number;
   trend: 'up' | 'down' | 'stable';
   change: number;
 }
 
 export interface YieldEstimate {
   crop: string;
-  estimatedYield: string; // e.g. "12-15 Quintals"
-  estimatedIncome: string; // e.g. "₹45,000 - ₹50,000"
+  estimatedYield: string;
+  estimatedIncome: string;
   cultivationCost: string;
   profitMargin: string;
   tips: string[];
